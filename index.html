@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Henri Franck ZOLLO – Alternant Chef de projet transformation numérique · IA, digital & marketing. Disponible pour une alternance de 12 mois en Île-de-France.">
+<title>Henri Franck ZOLLO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work, alive: a candidate's portfolio for recruiters
+   IDEA a night control room for a project manager: proof cards float around the headline like pinned notes
+   PICTURE the hero itself (centred title + tilted proof cards with parallax), then an illustrated 4-step method pipeline
+   COLOUR black #05070d, navy #0b1a33 / #12284d fields, indigo #7c6cff accent, ice white ink
+   TYPE Fraunces display (italic for the accent line) + Inter text
+   LAYOUT laptop: centred title with cards in the margins; phone: title, buttons, cards in a row below */
+:root{color-scheme:dark;--bg:#05070d;--navy:#0b1a33;--navy2:#12284d;--ink:#eef3ff;--mute:#9fb0d0;--line:#1c2b48;--card:#0a1324;--ind:#7c6cff;--ind2:#a99cff;--ice:#e9eeff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+a{color:inherit}
+.aurora{position:fixed;inset:-20%;z-index:0;pointer-events:none;background:radial-gradient(40% 35% at 20% 25%,rgb(124 108 255/.16),transparent 70%),radial-gradient(45% 40% at 80% 20%,rgb(18 40 77/.9),transparent 70%),radial-gradient(50% 45% at 60% 85%,rgb(11 26 51/.95),transparent 70%);animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{50%{transform:translate(4%,-3%) rotate(6deg)}100%{transform:translate(-3%,4%) rotate(-4deg)}}
+.grain{position:fixed;inset:-50%;z-index:2;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");animation:grain 1s steps(4) infinite}
+@keyframes grain{25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}}
+#fx{position:fixed;inset:0;z-index:8;pointer-events:none;filter:blur(.6px) saturate(1.3)}
+.glow{position:fixed;left:0;top:0;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;background:radial-gradient(circle,rgb(94 72 255/.2),rgb(75 0 130/.08) 40%,transparent 68%);pointer-events:none;z-index:0;opacity:0;transition:opacity .4s;will-change:transform}
+main,footer{position:relative;z-index:1}
+.bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--ind),var(--ind2));z-index:9}
+.band{padding-block:clamp(44px,6vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:400;letter-spacing:-.02em;line-height:1.04;margin:0}
+h2{font-size:clamp(34px,4.4vw,56px);margin-bottom:30px}
+h3{font-size:22px}
+p{margin:0}
+em.acc{font-style:italic;color:var(--ind2)}
+.mute{color:var(--mute)}
+.top{position:fixed;top:0;left:0;right:0;z-index:7;background:linear-gradient(rgb(5 7 13/.92) 55%,transparent);display:flex;align-items:center;gap:14px;padding:12px max(3vw,16px);padding-top:calc(12px + env(safe-area-inset-top,0px))}
+.mono{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:500;font-size:15px;flex:1}
+.mono i{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-family:Fraunces,serif;font-style:normal;line-height:.8;font-size:17px;background:rgb(10 19 36/.7)}
+.mono i b{font-weight:400}.mono i s{text-decoration:none;font-style:italic;color:var(--ind2)}
+.pill{display:flex;align-items:center;gap:2px;background:rgb(10 19 36/.72);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:999px;padding:6px 6px 6px 10px}
+.pill a{text-decoration:none;font-size:14px;padding:8px 12px;border-radius:999px;color:var(--mute);transition:.25s;white-space:nowrap}
+.pill a:hover,.pill a.on{color:var(--ink);background:var(--navy2)}
+.pill a.li{color:var(--ink);border:1px solid var(--line)}
+.pill a.li:hover{border-color:var(--ind);box-shadow:0 0 14px rgb(124 108 255/.4)}
+.me{position:relative;margin-left:4px;display:block}
+.me img{width:36px;height:36px;border-radius:50%;object-fit:cover;filter:grayscale(1);display:block}
+.me::after{content:"";position:absolute;right:0;bottom:1px;width:10px;height:10px;border-radius:50%;background:#34d399;border:2px solid var(--bg)}
+.me span{position:absolute;right:0;top:46px;white-space:nowrap;font-size:13px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 10px;opacity:0;transform:translateY(-4px);transition:.2s;pointer-events:none}
+.me:hover span{opacity:1;transform:none}
+.spacer{flex:1}
+.hero{position:relative;min-height:min(100svh,880px);display:grid;place-items:center;text-align:center;padding-top:110px;overflow:hidden}
+.hin{position:relative;z-index:2;max-width:900px;margin:0 auto}
+.status{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:var(--ice);margin-bottom:22px;border:1px solid var(--line);background:rgb(11 26 51/.7);border-radius:999px;padding:7px 16px}
+.dot{width:9px;height:9px;border-radius:50%;background:#34d399;animation:ping 2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgb(52 211 153/.6)}100%{box-shadow:0 0 0 10px rgb(52 211 153/0)}}
+.hero h1{font-size:clamp(44px,7.4vw,104px);color:var(--ice)}
+.hero h1 em{display:block;font-size:.66em;margin-top:.12em}
+.lead{font-size:18px;max-width:60ch;margin:26px auto 0;color:var(--mute)}
+.lead b{color:var(--ink);font-weight:500}
+.cta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:32px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 24px;border-radius:999px;border:1px solid var(--line);text-decoration:none;font-weight:500;font-size:15px;background:rgb(10 19 36/.6);transition:transform .2s,border-color .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--ind);box-shadow:0 0 22px rgb(124 108 255/.45)}
+.btn.main{background:var(--ice);color:#0a0f1f;border-color:var(--ice)}
+.scroll{margin-top:30px;font-size:12px;letter-spacing:.2em;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:10px}
+.scroll i{width:1px;height:46px;background:linear-gradient(var(--mute),transparent);animation:sc 2s ease-in-out infinite}
+@keyframes sc{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.fl{position:absolute;z-index:1;background:rgb(10 19 36/.88);border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-align:left;box-shadow:0 24px 50px rgb(0 0 0/.55);transform:translate(var(--px,0),var(--py,0)) rotate(var(--r));transition:transform .25s ease-out;width:210px}
+.fl small{display:block;font-size:12.5px;color:var(--mute)}
+.fl b{display:block;font-family:Fraunces,serif;font-weight:400;font-size:38px;line-height:1.05;color:var(--ind2)}
+.fl.paper{background:#ece9ff;color:#141226;border-color:#ece9ff;width:200px}
+.fl.paper small{color:#4b4670}.fl.paper strong{display:block;font-family:Fraunces,serif;font-weight:400;font-size:27px;line-height:1.05;margin:4px 0 8px}
+.fl.paper .k{font-size:13px;color:var(--ind);font-weight:600}
+.chain{display:flex;gap:6px;align-items:center;flex-wrap:wrap;width:auto}
+.chain span{border:1px solid var(--line);border-radius:6px;padding:5px 9px;font-size:13px;color:var(--ice);background:var(--card)}
+.chain span:last-child{background:var(--ind);border-color:var(--ind);color:#fff}
+.mini{display:flex;align-items:flex-end;gap:5px;height:44px;margin-top:8px}
+.mini i{flex:1;background:linear-gradient(var(--ind),var(--navy2));border-radius:3px 3px 0 0;animation:grow 2.4s ease-in-out infinite alternate}
+.mini i:nth-child(2){animation-delay:.3s}.mini i:nth-child(3){animation-delay:.6s}.mini i:nth-child(4){animation-delay:.9s}.mini i:nth-child(5){animation-delay:1.2s}
+@keyframes grow{from{transform:scaleY(.7)}to{transform:scaleY(1)}}
+.line{height:4px;border-radius:4px;background:linear-gradient(90deg,#34d399,var(--ind));margin-top:10px}
+.f1{left:4%;top:16%;--r:-6deg}.f2{right:5%;top:15%;--r:5deg}.f3{left:2%;top:52%;--r:4deg}.f4{right:3%;top:56%;--r:-4deg}.f5{left:9%;bottom:9%;--r:-3deg}.f6{right:8%;bottom:4%;--r:3deg}
+.ticker{overflow:hidden;border-block:1px solid var(--line);background:rgb(11 26 51/.5);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.track{display:flex;gap:44px;width:max-content;padding:18px 0;animation:roll 34s linear infinite}
+.track span{font-family:Fraunces,serif;font-size:24px;color:var(--mute);white-space:nowrap}
+.track span::after{content:"✦";color:var(--ind);margin-left:44px;font-size:14px;vertical-align:middle}
+@keyframes roll{to{transform:translateX(-50%)}}
+.pipe{position:relative;background:linear-gradient(160deg,var(--navy),var(--bg) 70%);border:1px solid var(--line);border-radius:28px;padding:clamp(22px,3vw,40px)}
+.pipe .head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-bottom:26px}
+.pipe .head span{font-size:14px;color:var(--mute)}
+.stages{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.stages::before{content:"";position:absolute;left:6%;right:6%;top:34px;height:2px;background:linear-gradient(90deg,var(--navy2),var(--ind),var(--navy2))}
+.stages::after{content:"";position:absolute;top:29px;left:6%;width:12px;height:12px;border-radius:50%;background:var(--ice);box-shadow:0 0 16px var(--ind),0 0 30px var(--ind);animation:travel 6s ease-in-out infinite}
+@keyframes travel{0%{left:6%}100%{left:calc(94% - 12px)}}
+.st{position:relative;text-align:left}
+.st svg{width:68px;height:68px;display:block;margin-bottom:16px;position:relative;z-index:1}
+.st small{font-size:12px;letter-spacing:.12em;color:var(--ind2);font-weight:600}
+.st h3{margin:4px 0 8px}
+.st p{font-size:15px;color:var(--mute)}
+.st .proof{margin-top:12px;font-size:13.5px;color:var(--ice);border-left:2px solid var(--ind);padding-left:10px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:28px}
+.kpis div{background:rgb(5 7 13/.75);padding:20px}
+.kpis b{display:block;font-family:Fraunces,serif;font-weight:400;font-size:clamp(32px,3.6vw,46px);line-height:1;color:var(--ice)}
+.kpis span{font-size:13.5px;color:var(--mute)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;overflow:hidden;transition:transform .3s,border-color .3s,box-shadow .3s}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--x,50%) var(--y,0%),rgb(124 108 255/.18),transparent 65%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover{transform:translateY(-4px);border-color:rgb(124 108 255/.55);box-shadow:0 0 28px rgb(124 108 255/.18)}
+.card:hover::before{opacity:1}
+.card ul{margin:14px 0 0;padding-left:18px;color:var(--mute)}
+.card li{margin:4px 0}
+.tag{display:inline-block;font-size:13px;color:var(--ind2);margin-bottom:10px;font-weight:600}
+.about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,4vw,64px);align-items:center}
+.ring{width:min(380px,100%);aspect-ratio:1;border-radius:50%;padding:6px;background:conic-gradient(from var(--a,0deg),var(--ind),var(--navy2),var(--ice),var(--navy),var(--ind));animation:spin 8s linear infinite;margin:0 auto}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes spin{to{--a:360deg}}
+.ring>div{position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;background:var(--navy)}
+.ring img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.1) brightness(.92);display:block}
+.ring>div::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,transparent 35%,rgb(11 26 51/.75) 100%),linear-gradient(rgb(18 40 77/.55),rgb(18 40 77/.55));mix-blend-mode:multiply}
+.about p+p{margin-top:14px}
+.about .lead{margin:0;text-align:left}
+.flow{position:relative;display:grid;gap:12px;padding-left:22px}
+.flow::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--ind),var(--navy2))}
+.flow::after{content:"";position:absolute;left:-4px;top:8px;width:10px;height:10px;border-radius:50%;background:var(--ice);box-shadow:0 0 14px var(--ind);animation:run 5s ease-in-out infinite}
+@keyframes run{100%{top:calc(100% - 18px)}}
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:start}
+.step{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;transition:border-color .3s,transform .3s}
+.step:hover{border-color:var(--ind);transform:translateX(4px)}
+.step em{font-style:normal;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--navy2);color:var(--ice);font-weight:600}
+.step p{color:var(--mute);font-size:15px}
+.tl{border-top:1px solid var(--line)}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;display:grid;grid-template-columns:170px minmax(0,1fr) auto 44px;gap:20px;padding:22px 0;align-items:center;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+summary .d{color:var(--mute);font-size:14px}
+summary .p{color:var(--mute);font-size:15px;margin-top:4px}
+.kind{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:var(--mute);white-space:nowrap}
+.plus{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:22px;transition:transform .3s,background .3s}
+details[open] .plus{transform:rotate(45deg);background:var(--navy2)}
+details ul{margin:0 0 22px 190px;padding-left:18px;color:var(--mute);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{border:1px solid var(--line);background:rgb(10 19 36/.6);border-radius:999px;padding:8px 14px;font-size:15px;transition:.25s}
+.chips span:hover{border-color:var(--ind);color:#fff;box-shadow:0 0 14px rgb(124 108 255/.4)}
+.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.skills h3{margin-bottom:14px}
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;background:linear-gradient(135deg,var(--navy),var(--bg));border:1px solid var(--line);border-radius:28px;padding:clamp(24px,4vw,48px)}
+.links{display:grid;gap:10px}
+.links a,.links div{display:flex;justify-content:space-between;gap:12px;align-items:center;text-decoration:none;background:rgb(5 7 13/.6);border:1px solid var(--line);border-radius:14px;padding:16px 18px;transition:border-color .25s,transform .25s,box-shadow .25s}
+.links a:hover{border-color:var(--ind);transform:translateX(4px);box-shadow:0 0 18px rgb(124 108 255/.3)}
+.links small{color:var(--mute);font-size:13px}
+footer{font-size:14px;color:var(--mute)}
+@media(max-width:1100px){.f3,.f4{display:none}}
+@media(max-width:900px){.pill a.opt{display:none}.stages{grid-template-columns:repeat(2,minmax(0,1fr))}.stages::before,.stages::after{display:none}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.about,.proj,.contact{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr)}
+.hero{min-height:0;padding-bottom:30px}.fl{position:relative;left:auto;right:auto;top:auto;bottom:auto;--r:0deg;width:auto}.fly{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:34px;z-index:2;position:relative;order:2;width:100%}.hin{order:1}.fl.paper{width:auto}.f5,.f6{grid-column:1/-1}}
+@media(min-width:901px){.fly{display:contents}}
+@media(max-width:640px){.mono span{display:none}.pill{padding:4px 4px 4px 6px}.pill a{padding:8px 8px;font-size:13px}.pill a.opt2{display:none}.stages{grid-template-columns:minmax(0,1fr)}summary{grid-template-columns:minmax(0,1fr) 44px}summary .d{grid-column:1/-1}.kind{display:none}details ul{margin-left:0}.skills{grid-template-columns:minmax(0,1fr)}.fly{grid-template-columns:minmax(0,1fr)}}
+.wd{display:inline-block;white-space:nowrap}.wd .dz,.wd.dz{display:inline-block}.dz{will-change:translate}
+.lng{display:grid;gap:12px;max-width:440px}.lng div{display:grid;grid-template-columns:90px 1fr;align-items:center;gap:4px 12px}.lng b{font-weight:600;color:#fff}.lng span{color:var(--mute);font-size:14px;text-align:right}.lng i{grid-column:1/-1;height:4px;border-radius:4px;background:rgb(124 108 255/.15);position:relative;overflow:hidden}.lng i:after{content:"";position:absolute;inset:0;width:var(--v);border-radius:4px;background:linear-gradient(90deg,#4f46e5,#a78bfa)}
+.sig{padding-block:40px 28px;border-top:1px solid var(--line)}.sig .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px}.sg{display:grid;gap:4px}.sgn{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-size:34px;color:#c7c2ff;line-height:1}.sgr{font-size:14px;color:#fff}.sgm{font-size:13px}
+.pv{position:fixed;z-index:10;top:84px;left:0;width:380px;height:238px;border-radius:18px;border:1px solid rgb(124 108 255/.45);background:var(--bg);box-shadow:0 30px 60px rgb(0 0 0/.6),0 0 30px rgb(124 108 255/.25);overflow:hidden;opacity:0;transform:translateY(-8px) scale(.97);transform-origin:top center;transition:opacity .2s,transform .2s;pointer-events:none}
+.pv.show{opacity:1;transform:none}
+.pv .lab{position:absolute;left:10px;top:10px;z-index:2;font-size:12px;background:rgb(10 19 36/.85);border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:var(--ice)}
+.pv .lab::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#34d399;margin-right:6px;vertical-align:1px;animation:ping 2s infinite}
+.pv .stage{position:absolute;left:0;top:0;transform-origin:top left;animation:pan var(--dur,9s) ease-in-out infinite alternate}
+@keyframes pan{0%,12%{translate:0 0}88%,100%{translate:0 var(--pan,0px)}}
+.pv .stage>*{margin:0!important}
+.lic{position:absolute;inset:0;background:#f3f2ef;color:#1d1d1d;font-family:system-ui,sans-serif}
+.lic .cov{height:72px;background:linear-gradient(120deg,#0b1a33,#2a3f8f 60%,#7c6cff)}
+.lic img{position:absolute;left:18px;top:34px;width:78px;height:78px;border-radius:50%;border:3px solid #fff;filter:grayscale(1);object-fit:cover}
+.lic .bd{padding:46px 18px 0;font-size:12.5px;line-height:1.4}
+.lic b{display:block;font-size:16px}
+.lic .lk{display:inline-block;margin-top:10px;background:#0a66c2;color:#fff;border-radius:999px;padding:5px 14px;font-weight:600}
+@media(max-width:900px),(pointer:coarse){.pv{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+
+<div class="aurora"></div><div class="glow" id="glow"></div><canvas id="fx"></canvas><div class="grain"></div><div class="bar" id="bar"></div><div class="pv" id="pv" aria-hidden="true"><span class="lab" id="pvl"></span><div class="stage" id="pvs"></div></div>
+
+<div class="top">
+<a class="mono" href="#top" data-pv="Accueil"><i><b>H</b><s>z</s></i><span>Henri Franck Zollo</span></a>
+<nav class="pill"><a href="#top" class="on">Accueil</a><a href="#methode" class="opt">Méthode</a><a href="#projets" class="opt">Projets IA</a><a href="#parcours" class="opt2">Parcours</a><a href="#contact" class="opt">Contact</a><a class="li" href="https://www.linkedin.com/in/henrifranckzollo">LinkedIn ↗</a><a class="me" href="#contact" data-pv="Contact" aria-label="Disponible, me contacter"><img src="henri.jpg" alt=""><span>Disponible · Me contacter</span></a></nav>
+<span class="spacer"></span>
+</div>
+
+<main>
+<header class="band hero" id="top">
+<div class="fly">
+<div class="fl f1" data-d="18"><small>Engagement organique</small><b>+20 %</b><small>en 60 jours · McDonald's</small></div>
+<div class="fl paper f2" data-d="-22"><span class="k">EFREI Paris</span><strong>Master Expert Transformation Numérique</strong><small>RNCP niveau 7 · 2026–2027</small></div>
+<div class="fl f3" data-d="12"><small>Dashboard KPI hebdo</small><div class="mini"><i style="height:50%"></i><i style="height:62%"></i><i style="height:58%"></i><i style="height:74%"></i><i style="height:90%"></i></div><small>GA4 · Meta Insights · CODIR</small></div>
+<div class="fl f4" data-d="-14"><small>Feuille de route</small><b>2 ans</b><small>déployée en autonomie</small><div class="line"></div></div>
+<div class="fl chain f5" data-d="10"><span>Veille</span><span>Claude</span><span>Notion</span><span>E-mail</span></div>
+<div class="fl f6" data-d="-10"><small>Portefeuille B2B</small><b>50+</b><small>clients suivis · JPS SARL</small></div>
+</div>
+<div class="hin">
+<div class="status"><span class="dot"></span>Henri Franck Zollo · Disponible pour une alternance</div>
+<h1>Chef de projet<br>transformation numérique<em class="acc">IA, digital &amp; marketing.</em></h1>
+<p class="lead">Bac+5 en stratégie digitale, alternant en <b>Master Expert en Transformation Numérique (EMCD × EFREI Paris)</b>. Je pilote des projets numériques de l'audit à la mesure des résultats, et je conçois des agents IA avec Claude. Je cherche une <b>alternance de 12 mois</b>, 4 jours en entreprise et le vendredi à l'école.</p>
+<div class="cta"><a class="btn main" href="#methode">Voir ma méthode →</a><a class="btn" href="#contact">Me contacter</a><a class="btn" href="CV_Henri_ZOLLO.pdf">CV (PDF)</a></div>
+<div class="scroll">DÉFILER<i></i></div>
+</div>
+</header>
+
+<div class="ticker" aria-hidden="true"><div class="track" id="track"></div></div>
+
+<section class="band" id="methode"><div class="wrap">
+<h2>Ma méthode, en image.</h2>
+<div class="pipe">
+<div class="head"><h3>Un projet de transformation numérique, de l'idée aux résultats</h3><span>Appliquée chez McDonald's Franconville, 2024–2026</span></div>
+<div class="stages">
+<div class="st"><svg viewBox="0 0 68 68" aria-hidden="true"><circle cx="34" cy="34" r="32" fill="#0a1324" stroke="#1c2b48"/><circle cx="30" cy="30" r="12" fill="none" stroke="#a99cff" stroke-width="3"/><path d="M39 39l11 11" stroke="#a99cff" stroke-width="4" stroke-linecap="round"/><path d="M24 30h12M30 24v12" stroke="#7c6cff" stroke-width="2"/></svg><small>01 · AUDIT</small><h3>Comprendre</h3><p>Audit numérique complet, recueil des besoins des équipes, repérage de ce qui fait perdre du temps.</p><div class="proof">Audit digital complet du restaurant</div></div>
+<div class="st"><svg viewBox="0 0 68 68" aria-hidden="true"><circle cx="34" cy="34" r="32" fill="#0a1324" stroke="#1c2b48"/><rect x="18" y="22" width="22" height="6" rx="3" fill="#7c6cff"/><rect x="26" y="31" width="24" height="6" rx="3" fill="#a99cff"/><rect x="22" y="40" width="18" height="6" rx="3" fill="#4b5bd6"/><path d="M16 50h36" stroke="#1c2b48" stroke-width="2"/></svg><small>02 · FEUILLE DE ROUTE</small><h3>Prioriser</h3><p>Objectifs, planning (Gantt), priorités et risques, validés avec la direction.</p><div class="proof">Feuille de route sur 2 ans, en autonomie</div></div>
+<div class="st"><svg viewBox="0 0 68 68" aria-hidden="true"><circle cx="34" cy="34" r="32" fill="#0a1324" stroke="#1c2b48"/><circle cx="34" cy="24" r="6" fill="#a99cff"/><circle cx="21" cy="42" r="5" fill="#7c6cff"/><circle cx="47" cy="42" r="5" fill="#7c6cff"/><path d="M34 30l-11 8M34 30l11 8M26 42h16" stroke="#a99cff" stroke-width="2"/></svg><small>03 · DÉPLOIEMENT</small><h3>Faire avancer</h3><p>Coordination des équipes, nouveaux outils, process simplifiés, agents IA quand ils font gagner du temps.</p><div class="proof">Équipe de 5 coordonnée avec la direction nationale</div></div>
+<div class="st"><svg viewBox="0 0 68 68" aria-hidden="true"><circle cx="34" cy="34" r="32" fill="#0a1324" stroke="#1c2b48"/><path d="M18 46l10-10 8 6 14-16" fill="none" stroke="#a99cff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="26" r="4" fill="#7c6cff"/><path d="M16 50h36" stroke="#1c2b48" stroke-width="2"/></svg><small>04 · MESURE</small><h3>Prouver</h3><p>Dashboard KPI hebdomadaire, reporting au CODIR, conduite du changement auprès des équipes terrain.</p><div class="proof">+20 % d'engagement en 60 jours</div></div>
+</div>
+<div class="kpis">
+<div><b data-n="2" data-s=" ans">2 ans</b><span>de pilotage de projets digitaux</span></div>
+<div><b data-n="5">5</b><span>personnes coordonnées</span></div>
+<div><b data-n="4">4</b><span>outils d'IA maîtrisés</span></div>
+<div><b data-n="100" data-s=" %">100 %</b><span>des avis Google traités</span></div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="expertise"><div class="wrap">
+<h2>Ce que j'apporte <em class="acc">à une équipe.</em></h2>
+<div class="cols">
+<div class="card"><span class="tag">Transformation numérique</span><h3>Des projets menés jusqu'au bout</h3><ul><li>Audit numérique et recueil des besoins métiers</li><li>Feuille de route, planning (Gantt), gestion des priorités</li><li>Coordination multi-équipes et reporting CODIR</li><li>Documentation, guides et conduite du changement</li></ul></div>
+<div class="card"><span class="tag">IA appliquée &amp; automatisation</span><h3>Des process qui font gagner du temps</h3><ul><li>Agents IA conçus avec Claude</li><li>Comparaison d'outils selon les cas d'usage métier</li><li>Tableaux de suivi automatisés, tâches répétitives simplifiées</li><li>Accompagnement à l'adoption des outils</li></ul></div>
+<div class="card"><span class="tag">Marketing digital &amp; CRM</span><h3>Des résultats mesurés</h3><ul><li>Stratégie social media et contenus (Canva, CapCut)</li><li>Campagnes Meta Ads, newsletters, CRM</li><li>Dashboard KPI hebdomadaire (GA4, Meta Insights)</li><li>E-réputation : 100 % des avis Google traités</li></ul></div>
+</div></div></section>
+
+<section class="band" id="projets"><div class="wrap proj">
+<div><h2>Projets IA <em class="acc">&amp; automatisation.</em></h2><p class="lead" style="margin:0;text-align:left">Depuis 2025, en projets personnels et de formation (EMCD × EFREI Paris), je construis des agents avec Claude pour les tâches qui prennent du temps chaque semaine, et je compare les outils d'IA générative selon les cas d'usage métier.</p></div>
+<div class="flow">
+<div class="step"><em>1</em><div><h3>Veille automatisée</h3><p>Un agent collecte et résume l'actualité d'un secteur, prête à relire.</p></div></div>
+<div class="step"><em>2</em><div><h3>Génération de documents</h3><p>Comptes rendus, synthèses et supports produits à partir de notes brutes.</p></div></div>
+<div class="step"><em>3</em><div><h3>Suivi de projet dans Notion</h3><p>Tâches, échéances et avancement mis à jour à partir des échanges.</p></div></div>
+<div class="step"><em>4</em><div><h3>Préparation d'e-mails</h3><p>Brouillons rédigés dans le bon ton, validés par un humain avant envoi.</p></div></div>
+</div></div></section>
+
+<section class="band" id="apropos"><div class="wrap about">
+<div class="ring"><div><img src="henri.jpg" alt="Portrait de Henri Franck ZOLLO"></div></div>
+<div><h2>À propos.</h2>
+<p class="lead">Diplômé d'un Master II Manager de la Stratégie Digitale et alternant en Master Expert en Transformation Numérique (EMCD × EFREI Paris), je fais le lien entre les besoins des équipes et les outils numériques.</p>
+<p class="lead">Chez McDonald's Franconville, j'ai mené un audit digital puis déployé une feuille de route sur deux ans : coordination d'une équipe de 5 avec la direction nationale, dashboard KPI hebdomadaire présenté au CODIR, process simplifiés et +20 % d'engagement en 60 jours. Avant cela, chez JPS SARL à Douala, j'ai structuré le digital d'une PME et suivi plus de 50 clients B2B.</p>
+<p class="lead">Français natif, anglais B1 opérationnel. Basé à Sarcelles (95), véhiculé, disponible immédiatement.</p></div>
+</div></section>
+
+<section class="band" id="parcours"><div class="wrap">
+<h2>Mon parcours.</h2>
+<div class="tl">
+<details open><summary><span class="d">Août 2024 → sept. 2026</span><div><h3>Chef de projet digital · transformation &amp; performance</h3><p class="p">McDonald's Franconville · alternance (Master II, EMCD)</p></div><span class="kind">Expérience</span><span class="plus">+</span></summary><ul><li>Audit numérique complet, recueil des besoins des équipes puis déploiement en autonomie d'une feuille de route sur 2 ans</li><li>Coordination d'une équipe de 5 en lien avec la direction nationale</li><li>Pilotage par la donnée : dashboard KPI hebdomadaire (GA4, Meta Insights) et reporting CODIR bimensuel</li><li>Optimisation des process : tableaux de suivi automatisés, tâches répétitives simplifiées, guides d'utilisation</li><li>Conduite du changement auprès des équipes terrain : accompagnement et adoption des nouveaux outils</li><li>Communication digitale : +20 % d'engagement en 60 jours, 100 % des avis traités</li></ul></details>
+<details><summary><span class="d">Oct. 2021 → oct. 2023</span><div><h3>Responsable commercial &amp; marketing digital</h3><p class="p">JPS SARL · Douala, Cameroun</p></div><span class="kind">Expérience</span><span class="plus">+</span></summary><ul><li>Structuration digitale d'une PME ; portefeuille de plus de 50 clients B2B piloté en autonomie</li><li>Campagnes sponsorisées Meta, Instagram et TikTok ; tableaux de bord et reporting mensuel à la direction</li><li>Programme de fidélisation, études de marché, veille concurrentielle</li></ul></details>
+<details><summary><span class="d">2026 → 2027</span><div><h3>Master Expert en Transformation Numérique</h3><p class="p">EMCD × EFREI Paris · RNCP 40589, niveau 7 · en cours</p></div><span class="kind">Formation</span><span class="plus">+</span></summary><ul><li>Transformation numérique, IA appliquée, gestion de projet et conduite du changement</li></ul></details>
+<details><summary><span class="d">2024 → 2026</span><div><h3>Master II Manager de la Stratégie Digitale</h3><p class="p">EMCD · PEM Education · diplômé</p></div><span class="kind">Formation</span><span class="plus">+</span></summary><ul><li>Stratégie digitale, marketing digital et business</li></ul></details>
+<details><summary><span class="d">2021 → 2022</span><div><h3>Licence Marketing, Commerce, Vente</h3><p class="p">IME Cameroun</p></div><span class="kind">Formation</span><span class="plus">+</span></summary><ul><li>Marketing, commerce et vente</li></ul></details>
+</div></div></section>
+
+<section class="band"><div class="wrap skills">
+<div><h3>Compétences</h3><div class="chips"><span>Analyse des besoins · cadrage</span><span>Audit &amp; diagnostic numérique</span><span>Roadmap · planning (Gantt)</span><span>Suivi KPI · ROI · reporting</span><span>Coordination multi-équipes</span><span>Gestion des risques &amp; priorités</span><span>Conduite du changement</span><span>Documentation</span><span>Agents IA &amp; automatisation</span><span>Veille technologique</span><span>Stratégie social media</span><span>CRM &amp; campagnes</span></div></div>
+<div><h3>Outils</h3><div class="chips"><span>Claude</span><span>Copilot Pro</span><span>Perplexity</span><span>Limova AI</span><span>Python (certifié)</span><span>Notion</span><span>Trello</span><span>CRM</span><span>GA4</span><span>Meta Business Suite</span><span>Canva</span><span>CapCut</span><span>Excel · Word · PowerPoint</span></div><h3 style="margin-top:28px">Langues</h3><div class="lng"><div><b>Français</b><span>Natif</span><i style="--v:100%"></i></div><div><b>Anglais</b><span>B1 · opérationnel</span><i style="--v:55%"></i></div></div></div>
+</div></section>
+
+<section class="band" id="contact"><div class="wrap contact">
+<div><h2>Parlons de <em class="acc">votre projet.</em></h2><p class="lead" style="margin:0;text-align:left">Je recherche une alternance de 12 mois en transformation numérique, gestion de projet digital, IA appliquée ou marketing digital, au rythme de 4 jours en entreprise et le vendredi à l'école. Disponible immédiatement, basé à Sarcelles (95), véhiculé.</p></div>
+<div class="links">
+<a href="mailto:zollofranck@gmail.com"><span>zollofranck@gmail.com</span><small>E-mail</small></a>
+<div class="tel" tabindex="0"><span>07 45 94 47 51</span><small>Téléphone</small></div>
+<a href="https://www.linkedin.com/in/henrifranckzollo"><span>linkedin.com/in/henrifranckzollo</span><small>LinkedIn ↗</small></a>
+<a href="CV_Henri_ZOLLO.pdf"><span>CV_Henri_ZOLLO.pdf</span><small>CV</small></a>
+</div></div></section>
+</main>
+
+<footer class="band sig"><div class="wrap"><div class="sg"><span class="sgn">Henri Franck Zollo</span><span class="sgr">Alternant Chef de projet transformation numérique · IA, digital &amp; marketing</span></div><div class="sgm">© <span id="yr">2026</span> Henri Franck ZOLLO · Sarcelles, Île-de-France · Français natif · Anglais B1 · <a href="https://www.linkedin.com/in/henrifranckzollo">LinkedIn</a></div></div></footer>
+
+<script>
+{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const tools=['Transformation numérique','Claude','Copilot','Perplexity','Notion','Python','Gestion de projet','Conduite du changement','CRM','GA4','Meta Ads','Canva','Trello','Excel'];
+document.getElementById('track').innerHTML=tools.concat(tools).map(t=>'<span>'+t+'</span>').join('');
+const figs=document.querySelectorAll('.kpis b');
+const count=el=>{const n=+el.dataset.n,p=el.dataset.p||'',s=el.dataset.s||'';const t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/1400);el.textContent=p+Math.round(n*(1-Math.pow(1-k,3)))+s;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+if(!reduce&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){count(e.target);io.unobserve(e.target)}}),{threshold:.6});figs.forEach(f=>io.observe(f))}
+document.querySelectorAll('.card').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--x',(e.clientX-r.left)+'px');c.style.setProperty('--y',(e.clientY-r.top)+'px')}));
+const bar=document.getElementById('bar');
+const links=[...document.querySelectorAll('.pill a[href^="#"]:not(.me)')];
+const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+const onScroll=()=>{const h=document.documentElement;bar.style.width=(h.scrollTop/((h.scrollHeight-h.clientHeight)||1)*100)+'%';let k=0;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<160)k=i});links.forEach((a,i)=>a.classList.toggle('on',i===k))};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+const pv=document.getElementById('pv'),pvs=document.getElementById('pvs'),pvl=document.getElementById('pvl');
+const PW=380,PH=238;let hideT=0,cur='';
+const lic='<div class="lic"><div class="cov"></div><img src="henri.jpg" alt=""><div class="bd"><b>Henri Franck ZOLLO</b>Alternant Marketing Digital &amp; Transformation Numérique | Bac+5 | Social Media · CRM · Acquisition<br><span style="color:#666">Sarcelles, Île-de-France · Plus de 500 relations</span><br><span class="lk">Voir le profil LinkedIn</span></div></div>';
+const mailc='<div class="lic"><div class="cov" style="height:46px"></div><div class="bd" style="padding-top:14px"><b>Nouveau message</b><span style="color:#666">À :</span> zollofranck@gmail.com<br><span style="color:#666">Objet :</span> Alternance – transformation numérique<br><br>Bonjour Henri,<br>Votre profil nous intéresse pour une alternance de 12 mois…<br><span class="lk">Envoyer</span></div></div>';
+const telc='<div class="lic"><div class="cov" style="height:46px"></div><div class="bd" style="padding-top:18px"><b>07 45 94 47 51</b>Henri Franck ZOLLO · disponible immédiatement<br><span style="color:#666">Sarcelles (95) · véhiculé</span><br><span class="lk">Appeler</span></div></div>';
+const kind=a=>{const h=(a.getAttribute('href')||'');if(a.classList.contains('tel'))return['tel','Téléphone'];if(h.startsWith('#'))return['sec',h];if(/linkedin/.test(h))return['li',h];if(/\.pdf$/.test(h))return['cv',h];if(h.startsWith('mailto'))return['mail',h];return['',h]};
+const show=a=>{clearTimeout(hideT);const [k,h]=kind(a);if(!k)return;const name=(a.dataset.pv||a.textContent).replace(/[↗→]/g,'').replace(/\s+/g,' ').trim().slice(0,34);
+if(cur!==k+h){cur=k+h;pvs.style.animation='none';pvs.innerHTML='';pvs.style.transform='none';pvs.style.width=PW+'px';pvs.style.height=PH+'px';pvs.style.setProperty('--pan','0px');
+if(k==='sec'){const t=document.querySelector(h);if(!t)return;const c=t.cloneNode(true);c.removeAttribute('id');c.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));c.querySelectorAll('details').forEach(d=>d.open=true);c.querySelectorAll('.dz').forEach(e=>{e.style.translate='';e.style.rotate=''});
+const w=t.offsetWidth,sc=PW/w;pvs.style.width='';pvs.style.height='';c.style.width=w+'px';c.style.minHeight='0';pvs.style.transform='scale('+sc+')';pvs.appendChild(c);
+const hh=c.offsetHeight*sc;const pan=Math.min(0,PH-hh);pvs.style.setProperty('--pan',pan+'px');pvs.style.setProperty('--dur',Math.max(4,Math.abs(pan)/40)+'s');pvl.textContent='Aperçu en direct · '+name}
+else if(k==='li'){pvs.innerHTML=lic;pvl.textContent='LinkedIn · profil'}
+else if(k==='cv'){pvs.style.height='';pvs.innerHTML='<img src="cv.png" alt="" style="width:'+PW+'px;display:block">';pvs.style.setProperty('--pan',(PH-PW*819/579)+'px');pvs.style.setProperty('--dur','7s');pvl.textContent='Aperçu du CV (PDF)'}
+else if(k==='mail'){pvs.innerHTML=mailc;pvl.textContent='E-mail'}
+else if(k==='tel'){pvs.innerHTML=telc;pvl.textContent='Téléphone'}
+void pvs.offsetWidth;pvs.style.animation=''}
+const r=a.getBoundingClientRect();let x=r.left+r.width/2-PW/2;x=Math.max(12,Math.min(innerWidth-PW-12,x));let y=r.bottom+14;if(y+PH>innerHeight-10)y=r.top-PH-14;if(y<70&&r.bottom+14+PH<innerHeight)y=r.bottom+14;pv.style.left=x+'px';pv.style.top=Math.max(8,y)+'px';pv.classList.add('show')};
+const hide=()=>{hideT=setTimeout(()=>pv.classList.remove('show'),120)};
+if(matchMedia('(pointer:fine)').matches){document.querySelectorAll('.pill a,.cta a,.links a,.links .tel,footer a,.mono').forEach(a=>{a.addEventListener('mouseenter',()=>show(a));a.addEventListener('mouseleave',hide);a.addEventListener('focus',()=>show(a));a.addEventListener('blur',hide)})}
+const yr=document.getElementById('yr');if(yr)yr.textContent=new Date().getFullYear();const hero=document.getElementById('top');
+const splitTxt=(root,unit)=>{const walk=n=>{[...n.childNodes].forEach(ch=>{if(ch.nodeType===3){const f=document.createDocumentFragment();ch.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){f.appendChild(document.createTextNode(w));return}const ws=document.createElement('span');ws.className='wd';if(unit==='l'){[...w].forEach(L=>{const ls=document.createElement('span');ls.className='dz';ls.textContent=L;ws.appendChild(ls)})}else{ws.classList.add('dz');ws.textContent=w}f.appendChild(ws)});ch.replaceWith(f)}else if(ch.nodeType===1&&ch.tagName!=='BR')walk(ch)})};walk(root)};
+if(!reduce&&matchMedia('(pointer:fine)').matches&&hero){
+splitTxt(hero.querySelector('h1'),'l');splitTxt(hero.querySelector('.lead'),'w');
+hero.querySelectorAll('.status,.scroll,.fl').forEach(e=>e.classList.add('dz'));
+const items=[...hero.querySelectorAll('.dz')].map(el=>({el,x:0,y:0,ox:0,oy:0,r:0,w:el.classList.contains('fl')?1.6:(el.parentElement.closest('h1')?1:.7)}));
+const measure=()=>items.forEach(it=>{const b=it.el.getBoundingClientRect();it.cx=b.left+b.width/2+scrollX-(parseFloat(it.el.style.translate)||0);it.cy=b.top+b.height/2+scrollY-(parseFloat((it.el.style.translate||'0 0').split(' ')[1])||0)});
+let mx=-9999,my=-9999,active=false,run=false;
+const R=150;
+const tick=()=>{let moving=false;for(const it of items){let tx=0,ty=0,tr=0;if(active){const dx=it.cx-(mx+scrollX),dy=it.cy-(my+scrollY),d=Math.hypot(dx,dy);if(d<R){const f=Math.pow(1-d/R,2)*90*it.w;tx=dx/(d||1)*f;ty=dy/(d||1)*f;tr=(dx>0?1:-1)*f*.35}}
+it.x+=(tx-it.x)*.2;it.y+=(ty-it.y)*.2;it.r+=(tr-it.r)*.2;
+if(Math.abs(it.x)>.1||Math.abs(it.y)>.1||Math.abs(tx)>.1){moving=true;it.el.style.translate=it.x.toFixed(1)+'px '+it.y.toFixed(1)+'px';it.el.style.rotate=it.r.toFixed(1)+'deg'}else if(it.el.style.translate){it.el.style.translate='';it.el.style.rotate=''}}
+if(moving||active)requestAnimationFrame(tick);else run=false};
+const start=()=>{if(!run){run=true;requestAnimationFrame(tick)}};
+document.fonts&&document.fonts.ready.then(measure);measure();addEventListener('resize',measure);
+hero.addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;active=true;start()});
+hero.addEventListener('pointerleave',()=>{active=false;start()});}
+const fls=[...document.querySelectorAll('.fl')];
+const wide=matchMedia('(min-width:901px)');
+const glow=document.getElementById('glow'),cv=document.getElementById('fx'),cx=cv.getContext('2d');
+const fine=matchMedia('(pointer:fine)').matches;
+let pts=[],W=0,H=0,dpr=Math.min(2,devicePixelRatio||1);
+const LIFE=420;
+const size=()=>{W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+'px';cv.style.height=H+'px';cx.setTransform(dpr,0,0,dpr,0,0);cx.lineCap='round';cx.lineJoin='round'};
+if(fine&&!reduce){size();addEventListener('resize',size);
+addEventListener('pointermove',e=>{glow.style.opacity=1;glow.style.transform='translate3d('+e.clientX+'px,'+e.clientY+'px,0)';
+if(wide.matches){const dx=e.clientX/W-.5,dy=e.clientY/H-.5;fls.forEach(f=>{const d=+f.dataset.d;f.style.setProperty('--px',(dx*d)+'px');f.style.setProperty('--py',(dy*d)+'px')})}
+const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];const t=performance.now();for(const v of evs)pts.push({x:v.clientX,y:v.clientY,t})},{passive:true});
+document.addEventListener('pointerleave',()=>glow.style.opacity=0);
+const layers=[[46,.07],[26,.14],[11,.34],[3.5,.85]];
+const col=(k,a)=>{const h=232+k*42;const l=50+k*22;return 'hsla('+h+',92%,'+l+'%,'+a+')'};
+const loop=now=>{cx.clearRect(0,0,W,H);
+pts=pts.filter(p=>now-p.t<LIFE);if(pts.length>90)pts=pts.slice(-90);
+if(pts.length>1){cx.globalCompositeOperation='lighter';
+for(const [w,a] of layers){for(let i=1;i<pts.length;i++){const p=pts[i-1],q=pts[i];const age=1-(now-q.t)/LIFE;const k=i/pts.length;
+cx.strokeStyle=col(k,a*age);cx.lineWidth=w*(.35+.65*k)*(0.6+0.4*age);
+cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(q.x,q.y);cx.stroke()}}}
+requestAnimationFrame(loop)};requestAnimationFrame(loop);}
+}
+</script>
+
+</body>
+</html>

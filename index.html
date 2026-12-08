@@ -206,6 +206,11 @@ footer{font-size:14px;color:var(--mute)}
 .fthumbs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.fthumbs button{padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;cursor:pointer;background:none;opacity:.6;transition:.25s}.fthumbs button.on,.fthumbs button:hover{opacity:1;border-color:var(--ind)}.fthumbs img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
 .feat .mb{padding:22px 24px}.feat h3{font-size:26px}
 @media(max-width:900px){.mis.feat{grid-template-columns:minmax(0,1fr)}.feat .fg{border-right:0;border-bottom:1px solid var(--line)}}
+#hunt{position:fixed;inset:0;z-index:6;pointer-events:none;overflow:hidden}#hunt>*{position:absolute;left:0;top:0;opacity:0;will-change:transform}
+#hunt .fox{filter:drop-shadow(0 0 6px rgb(255 122 26/.8)) drop-shadow(0 0 14px rgb(255 80 0/.45))}#hunt .fox svg{display:block}
+#hunt .fox .lg{animation:leg .22s linear infinite alternate}#hunt .fox .lg.b{animation-delay:-.11s}#hunt .fox .tail{transform-origin:12px 12px;animation:tl .3s ease-in-out infinite alternate}
+@keyframes leg{from{transform:translateX(-2px) rotate(-8deg)}to{transform:translateX(2px) rotate(8deg)}}@keyframes tl{from{transform:rotate(-10deg)}to{transform:rotate(12deg)}}
+#hunt .prey{width:20px;height:20px;border-radius:50%;box-shadow:0 0 0 1.5px #7c6cff,0 0 12px rgb(124 108 255/.9)}#hunt .prey.p6{width:24px;height:24px;box-shadow:0 0 0 1.5px #38bdf8,0 0 16px rgb(56 189 248/.95)}
 .pv{position:fixed;z-index:10;top:84px;left:0;width:380px;height:238px;border-radius:18px;border:1px solid rgb(124 108 255/.45);background:var(--bg);box-shadow:0 30px 60px rgb(0 0 0/.6),0 0 30px rgb(124 108 255/.25);overflow:hidden;opacity:0;transform:translateY(-8px) scale(.97);transform-origin:top center;transition:opacity .2s,transform .2s;pointer-events:none}
 .pv.show{opacity:1;transform:none}
 .pv .lab{position:absolute;left:10px;top:10px;z-index:2;font-size:12px;background:rgb(10 19 36/.85);border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:var(--ice)}
@@ -226,7 +231,9 @@ footer{font-size:14px;color:var(--mute)}
 <body>
 
 
-<div class="aurora"></div><div class="glow" id="glow"></div><canvas id="ants" aria-hidden="true"></canvas><canvas id="fx"></canvas><div class="grain"></div><div class="bar" id="bar"></div><div class="pv" id="pv" aria-hidden="true"><span class="lab" id="pvl"></span><div class="stage" id="pvs"></div></div>
+<div class="aurora"></div><div class="glow" id="glow"></div><div id="hunt" aria-hidden="true"><div class="fox"><svg viewBox="0 0 44 26" width="44" height="26"><g class="tail"><path d="M10 13 C2 10 0 4 3 2 C5 7 9 9 13 10 Z" fill="#ff7a1a"/><path d="M3 2 C1 4 1 6 2 7 C4 6 4 4 3 2 Z" fill="#fff"/></g><ellipse cx="20" cy="14" rx="10" ry="5.5" fill="#ff7a1a"/><ellipse cx="21" cy="16.5" rx="6" ry="2.6" fill="#ffe3c7"/><g class="lg a"><rect x="13" y="17" width="2.4" height="7" rx="1.2" fill="#c2410c"/><rect x="25" y="17" width="2.4" height="7" rx="1.2" fill="#c2410c"/></g><g class="lg b"><rect x="16" y="17" width="2.4" height="7" rx="1.2" fill="#ea580c"/><rect x="28" y="17" width="2.4" height="7" rx="1.2" fill="#ea580c"/></g><path d="M28 11 L38 12 L42 15.5 L36 18 L29 17 Z" fill="#ff7a1a"/><path d="M36 18 L42 15.5 L37 16.2 Z" fill="#fff"/><circle cx="42" cy="15.4" r="1.2" fill="#111"/><path d="M30 11 L31 4 L34.5 10.5 Z" fill="#ff7a1a"/><path d="M34 11 L36.5 5 L38 11.5 Z" fill="#ff7a1a"/><path d="M31 6.5 L32.8 10.5 L31.4 10.6Z" fill="#3b1a0a"/><circle cx="37" cy="13.2" r="1.1" fill="#111"/></svg></div>
+<img class="prey p6" src="ag6.png" alt=""><img class="prey" src="ag0.png" alt=""><img class="prey" src="ag1.png" alt=""><img class="prey" src="ag2.png" alt=""><img class="prey" src="ag3.png" alt=""><img class="prey" src="ag4.png" alt=""><img class="prey" src="ag5.png" alt=""></div>
+<canvas id="ants" aria-hidden="true"></canvas><canvas id="fx"></canvas><div class="grain"></div><div class="bar" id="bar"></div><div class="pv" id="pv" aria-hidden="true"><span class="lab" id="pvl"></span><div class="stage" id="pvs"></div></div>
 
 <div class="top">
 <a class="mono" href="#top" data-pv="Accueil"><i><b>H</b><s>z</s></i><span>Henri Franck Zollo</span></a>
@@ -478,6 +485,17 @@ addEventListener('scroll',()=>{if(got)return;const y=scrollY;fls.forEach((f,i)=>
 document.querySelectorAll('.mf button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.mf button').forEach(x=>x.classList.toggle('on',x===b));const f=b.dataset.f;document.querySelectorAll('.mis').forEach(m=>{m.classList.toggle('hid',f!=='all'&&!m.dataset.t.split(' ').includes(f));m.classList.add('in')});dispatchEvent(new Event('resize'))}));
 document.querySelectorAll('.fthumbs button').forEach(b=>b.addEventListener('click',()=>{const f=b.closest('.fg');f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));const im=f.querySelector('.fmain');im.style.opacity=0;setTimeout(()=>{im.src=b.dataset.src;im.alt=b.getAttribute('aria-label');im.style.opacity=1},200)}));
 {let fi=0;setInterval(()=>{const bs=[...document.querySelectorAll('.fthumbs button')];if(!bs.length||document.hidden)return;if(document.querySelector('.feat:hover'))return;fi=(bs.findIndex(b=>b.classList.contains('on'))+1)%bs.length;bs[fi].click()},4500)}
+
+{const H=document.getElementById('hunt');if(H&&!reduce){const fox=H.querySelector('.fox'),prey=[...H.querySelectorAll('.prey')];let dir=1,busy=false;
+const hunt=()=>{if(busy||document.hidden)return;busy=true;const W=innerWidth,Hh=innerHeight;const y0=Hh*(.32+Math.random()*.45),y1=Hh*(.32+Math.random()*.45),A=Hh*(.05+Math.random()*.08),f=1.5+Math.random()*2;const D=W<700?9000:12500;const t0=performance.now();
+const P=u=>{const x=dir>0?-80+(W+160)*u:W+80-(W+160)*u;const y=y0+(y1-y0)*u+A*Math.sin(u*Math.PI*2*f);return[x,y]};
+const offs=prey.map((_,i)=>({o:.07+i*.028,jx:Math.random()*6.28,jy:Math.random()*6.28,ry:(i%2?1:-1)*(14+Math.random()*22)}));
+const st=now=>{const u=(now-t0)/D;if(u>1.18){H.querySelectorAll('*').forEach(e=>{if(e.parentElement===H)e.style.opacity=0});dir=-dir;busy=false;return}
+const fu=Math.min(1.15,u*1.08);const [fx,fy]=P(fu);const [nx,ny]=P(fu+.004);const ang=Math.atan2(ny-fy,(nx-fx)*dir);const hop=Math.abs(Math.sin(now/90))*3;
+fox.style.opacity=1;fox.style.transform='translate('+(fx-22)+'px,'+(fy-13-hop)+'px) scaleX('+dir+') rotate('+(ang*57.3*.5)+'deg)';
+prey.forEach((p,i)=>{const o=offs[i];const panic=Math.max(0,1-o.o*6);const pu=fu+o.o+ .015*Math.sin(now/300+o.jx);const [px,py]=P(pu);const jit=Math.sin(now/120+o.jy)*4;p.style.opacity=(pu<1.12)?1:0;p.style.transform='translate('+(px-10)+'px,'+(py-10+o.ry*Math.sin(now/700+o.jx)+jit)+'px) rotate('+(Math.sin(now/150+i)*18)+'deg)'});
+requestAnimationFrame(st)};requestAnimationFrame(st)};
+setTimeout(hunt,6000);setInterval(hunt,120000);}}
 {const ac=document.getElementById('ants');if(ac&&!reduce){const g=ac.getContext('2d');let AW=0,AH=0;const dp=Math.min(2,devicePixelRatio||1);
 const rs=()=>{AW=innerWidth;AH=innerHeight;ac.width=AW*dp;ac.height=AH*dp;ac.style.width=AW+'px';ac.style.height=AH+'px';g.setTransform(dp,0,0,dp,0,0)};rs();addEventListener('resize',rs);
 const PAL=['#ff1744','#ff2d55','#ff3b30','#ff0040','#ff1744','#ff00a8','#ff6b00','#ffea00','#39ff14','#00e5ff','#b14dff'];

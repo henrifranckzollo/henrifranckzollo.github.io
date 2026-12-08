@@ -495,7 +495,7 @@ const fu=Math.min(1.15,u*1.08);const [fx,fy]=P(fu);const [nx,ny]=P(fu+.004);cons
 fox.style.opacity=1;fox.style.transform='translate('+(fx-22)+'px,'+(fy-13-hop)+'px) scaleX('+dir+') rotate('+(ang*57.3*.5)+'deg)';
 prey.forEach((p,i)=>{const o=offs[i];const panic=Math.max(0,1-o.o*6);const pu=fu+o.o+ .015*Math.sin(now/300+o.jx);const [px,py]=P(pu);const jit=Math.sin(now/120+o.jy)*4;p.style.opacity=(pu<1.12)?1:0;p.style.transform='translate('+(px-10)+'px,'+(py-10+o.ry*Math.sin(now/700+o.jx)+jit)+'px) rotate('+(Math.sin(now/150+i)*18)+'deg)'});
 requestAnimationFrame(st)};requestAnimationFrame(st)};
-setTimeout(hunt,6000);setInterval(hunt,120000);}}
+setTimeout(hunt,6000);setInterval(hunt,60000);}}
 {const ac=document.getElementById('ants');if(ac&&!reduce){const g=ac.getContext('2d');let AW=0,AH=0;const dp=Math.min(2,devicePixelRatio||1);
 const rs=()=>{AW=innerWidth;AH=innerHeight;ac.width=AW*dp;ac.height=AH*dp;ac.style.width=AW+'px';ac.style.height=AH+'px';g.setTransform(dp,0,0,dp,0,0)};rs();addEventListener('resize',rs);
 const PAL=['#ff1744','#ff2d55','#ff3b30','#ff0040','#ff1744','#ff00a8','#ff6b00','#ffea00','#39ff14','#00e5ff','#b14dff'];
